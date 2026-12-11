@@ -3,9 +3,11 @@ description: >-
   Scan a repository with valvur — local, offline, read-only, no account — and gate
   on the result. Scanners run in one container; nothing leaves the runner.
 author: MaverickHQ
+# valvur's mark is two chevrons, one above the other. The Marketplace takes no image,
+# only one of its own icons and a colour, and this is the one that draws it.
 branding:
-  icon: shield
-  color: gray-dark
+  icon: chevrons-down
+  color: green
 
 inputs:
   path:

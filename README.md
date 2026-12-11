@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/icon.png" width="96" height="96" alt="valvur's mark: two chevrons, one above the other"></p>
+
 # valvur-action
 
 Scan a repository with [valvur](https://github.com/MaverickHQ/valvur) in GitHub
