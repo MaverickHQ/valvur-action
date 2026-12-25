@@ -41,7 +41,7 @@ was too old to be evidence or that never inspected part of the tree.
 | `budget` | *(none)* | Seconds the Scanners may take together; past it the run is reported incomplete with the cut Scanners named |
 | `jobs` | *(all)* | Scanners at once |
 | `verify` | `true` | Install cosign so the name index's signature is verified on fetch |
-| `version` | `0.3.0` | valvur version from PyPI (0.3.0 or later), or a `git+https://…` source; empty uses the `valvur` on PATH |
+| `version` | `1.8.0` | valvur version from PyPI (0.3.0 or later), or a `git+https://…` source; empty uses the `valvur` on PATH |
 
 ## A gate on what a pull request adds
 
@@ -57,13 +57,12 @@ out, and compares by fingerprint: there is no baseline file to commit.
     persist-credentials: false
 - uses: MaverickHQ/valvur-action@<commit>
   with:
-    version: "1.7.0"
     new-since: origin/${{ github.base_ref }}
 ```
 
 An incomplete scan and a lapsed suppression still fail. A finding in a renamed file, or
 a static-analysis finding whose matched text changed, has a new fingerprint and counts
-as new. It needs valvur 1.7.0 or later.
+as new. It needs valvur 1.7.0 or later, which the default `version` is.
 
 ## Outputs
 

@@ -70,7 +70,7 @@ inputs:
       The valvur version to install from PyPI (0.3.0 or later: `gate`, `budget` and
       `jobs` arrived there), or a `git+https://…` source. Empty means a `valvur`
       already on PATH — how valvur's own repository scans the tree under test.
-    default: "0.3.0"
+    default: "1.8.0"
 
 outputs:
   status:
