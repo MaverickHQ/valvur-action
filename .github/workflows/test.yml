@@ -1,8 +1,9 @@
 name: test
 
 # The action against itself, on every change: once where the gate must fail (the
-# fixture pins PyYAML 5.1, which has critical advisories) and once where it must
-# not (gate off, outputs read). Both install the default `version` from PyPI — the
+# fixture pins PyYAML 5.1, which has critical advisories), once where `new-since`
+# names a ref that already has those findings and it must pass, and once where it
+# must not run (gate off, outputs read). All install the default `version` from PyPI — the
 # path the README example takes, so a tag is only cut on a commit where that path
 # was just proven. Code scanning upload is exercised by valvur's own repository,
 # which uses this action on every commit with `version: ""` (the shim from the
@@ -47,6 +48,35 @@ jobs:
         run: |
           echo "outcome=$OUTCOME status=$STATUS complete=$COMPLETE active=$ACTIVE"
           test "$OUTCOME" = "failure"
+          test "$STATUS" = "findings"
+          test "$COMPLETE" = "true"
+          test "$ACTIVE" -ge 5
+
+  # The same fixture and the same threshold as the job above, which must fail. Here
+  # every finding is already in the ref named, so the gate has nothing new to fail on.
+  # `HEAD` is the commit checked out, so a shallow checkout holds it.
+  new-since-passes-what-the-ref-already-has:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: scan
+        uses: ./
+        with:
+          path: fixture
+          fail-on: critical
+          sarif: "false"
+          new-since: HEAD
+      - name: The gate passed, and the findings are still there
+        env:
+          STATUS: ${{ steps.scan.outputs.status }}
+          COMPLETE: ${{ steps.scan.outputs.complete }}
+          ACTIVE: ${{ steps.scan.outputs.active }}
+        run: |
+          echo "status=$STATUS complete=$COMPLETE active=$ACTIVE"
           test "$STATUS" = "findings"
           test "$COMPLETE" = "true"
           test "$ACTIVE" -ge 5
